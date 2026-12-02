@@ -85,7 +85,7 @@
       "name": "difficulty-adjustments.csv",
       "contentUrl": "https://raw.githubusercontent.com/Doefin/bitcoin-mining-data/main/data/difficulty-adjustments.csv",
       "encodingFormat": "text/csv",
-      "sha256": "43a8cb67065ebb7666c7f42fe3f1b27702c42be9a2d326b648f3b89e3067278d"
+      "sha256": "1ce5aa9ce23b2741f1aad16701256e3e2fbe4897c56999b49fb8aff9fb548e62"
     },
     {
       "@type": "cr:FileObject",
@@ -93,7 +93,7 @@
       "name": "hashrate-daily.csv",
       "contentUrl": "https://raw.githubusercontent.com/Doefin/bitcoin-mining-data/main/data/hashrate-daily.csv",
       "encodingFormat": "text/csv",
-      "sha256": "29dde40c16c84fce9ac83ff60e6dce75fdf0b5001a21b11eecf74c54e23c1b45"
+      "sha256": "bccd592ff5cb1c0950c233be8314a27d8ff9a9d188e338d722174f4e416a8719"
     }
   ],
   "recordSet": [

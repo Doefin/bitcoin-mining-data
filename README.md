@@ -3,7 +3,7 @@
 Free datasets for research on Bitcoin mining difficulty and network hashrate, from the genesis block to the latest block. Every value is computed from block headers downloaded from the Bitcoin peer-to-peer network and checked against the consensus rules. Published by [Doefin Research](https://doefin.com/data) under [CC BY 4.0](LICENSE).
 
 <!-- latest:start -->
-As of block 978,487 (2 December 2026, 15:28 UTC):
+As of block 978,533 (2 December 2026, 22:49 UTC):
 
 | | |
 |---|---|
