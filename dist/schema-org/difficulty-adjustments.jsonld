@@ -1,0 +1,117 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Bitcoin difficulty adjustments",
+  "description": "One row per difficulty period of 2,016 blocks, from epoch 0 (January 2009). The last row is the period in progress and has complete = false. Bitcoin difficulty adjustments and daily network hashrate estimates from the genesis block to the latest block, computed from block headers downloaded from the Bitcoin peer-to-peer network and verified against the consensus rules. Published by Doefin Research.",
+  "url": "https://doefin.com/data/difficulty",
+  "sameAs": [
+    "https://github.com/Doefin/bitcoin-mining-data/blob/main/data/difficulty-adjustments.csv"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Doefin Research",
+    "url": "https://doefin.com/data"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Doefin Ltd",
+    "url": "https://doefin.com"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "keywords": [
+    "bitcoin",
+    "mining difficulty",
+    "difficulty adjustment",
+    "hashrate",
+    "block time",
+    "open data"
+  ],
+  "temporalCoverage": "2009-01-03/..",
+  "dateModified": "2026-12-02",
+  "measurementTechnique": "Block headers downloaded from the Bitcoin peer-to-peer network and verified against the consensus rules from the genesis block. Hashrate by Bitcoin Core's getnetworkhashps method: the work over a window of blocks divided by the time it spans.",
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "epoch",
+      "description": "Difficulty period number. Epoch n starts at block height 2,016 × n."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "start_height",
+      "description": "Height of the first block in the period."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "start_time",
+      "description": "Timestamp of the first block, UTC, as written by its miner."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "start_hash",
+      "description": "Hash of the first block."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "bits",
+      "description": "The compact target (nBits) every block in the period must meet, in hex."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "difficulty",
+      "description": "Difficulty for the period: the difficulty-1 target divided by the period's target."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "change_pct",
+      "description": "Change in difficulty from the previous period, in percent. Empty for epoch 0."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "end_height",
+      "description": "Height of the last block in the period, or of the latest block if the period is in progress."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "end_time",
+      "description": "Timestamp of that block, UTC."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "complete",
+      "description": "true once all 2,016 blocks of the period exist."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "blocks",
+      "description": "Blocks in the period so far: 2,016 when complete."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "duration_seconds",
+      "description": "Seconds from the last block of the previous period to end_time. For epoch 0, from the genesis block."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "mean_block_interval_seconds",
+      "description": "duration_seconds divided by the number of block intervals it spans."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "hashrate_hs",
+      "description": "Estimated network hashrate over the period, in hashes per second, by Bitcoin Core's getnetworkhashps method. Empty for epoch 0."
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://raw.githubusercontent.com/Doefin/bitcoin-mining-data/main/data/difficulty-adjustments.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://raw.githubusercontent.com/Doefin/bitcoin-mining-data/main/data/difficulty-adjustments.json"
+    }
+  ]
+}

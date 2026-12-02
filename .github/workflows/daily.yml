@@ -1,0 +1,63 @@
+# Once a day: download new block headers from Bitcoin peers, verify them from genesis,
+# rebuild the datasets and their metadata, and commit any change. When a difficulty
+# period has completed since the last release, tag a release for it, so each adjustment
+# has a permanent, citable version. No Doefin system is involved.
+#
+# Sending each new release to Zenodo is off until the repository variable ZENODO_AUTO
+# is set to "true" and ZENODO_RECORD holds the record number of the first publication.
+name: Daily update
+
+on:
+  schedule:
+    - cron: "20 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Cached headers are re-verified from genesis on load, so a damaged cache fails
+      # the run instead of reaching the files.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/headers.bin
+          key: headers-${{ github.run_id }}
+          restore-keys: headers-
+      - name: Sync headers from the Bitcoin network
+        run: python scripts/sync_headers.py
+      - name: Build, describe and validate
+        run: python scripts/build_datasets.py && python scripts/build_metadata.py && python scripts/validate.py
+      - name: Commit
+        run: |
+          git add data README.md CITATION.cff croissant.json dist
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          height=$(python -c "import json;print(json.load(open('data/manifest.json'))['as_of_block']['height'])")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Data as of block ${height}"
+          git push
+      - name: Release each completed difficulty period
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/release.py
+      - name: Send the new release to Zenodo
+        if: steps.release.outputs.released != '' && vars.ZENODO_AUTO == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.released }}
+          RECORD: ${{ vars.ZENODO_RECORD }}
+        run: gh workflow run publish-zenodo.yml -f tag="$TAG" -f target=production -f record="$RECORD"

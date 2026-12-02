@@ -1,0 +1,62 @@
+# Publish one release to Zenodo, which gives it a DOI. Started by hand, or by the
+# daily workflow once ZENODO_AUTO is on. Always test on the sandbox first: a DOI on
+# zenodo.org is permanent.
+#
+# Secrets (repository settings, never in code):
+#   ZENODO_SANDBOX_TOKEN  a sandbox.zenodo.org token with deposit:write and deposit:actions
+#   ZENODO_TOKEN          the same, from zenodo.org
+name: Publish to Zenodo
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish, for example epoch-485"
+        required: true
+      target:
+        description: "sandbox for a test, production for the real DOI"
+        type: choice
+        options: [sandbox, production]
+        default: sandbox
+      record:
+        description: "Any earlier record of this dataset on that site. Empty only for the very first publication."
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the release's files
+        run: python scripts/validate.py
+      - name: Publish
+        id: zenodo
+        env:
+          ZENODO_TOKEN: ${{ inputs.target == 'production' && secrets.ZENODO_TOKEN || secrets.ZENODO_SANDBOX_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          TARGET: ${{ inputs.target }}
+          RECORD: ${{ inputs.record }}
+        run: |
+          if [ -n "$RECORD" ]; then
+            python scripts/publish_zenodo.py --tag "$TAG" --target "$TARGET" --record "$RECORD"
+          else
+            python scripts/publish_zenodo.py --tag "$TAG" --target "$TARGET"
+          fi
+      - name: Add the DOI to the release notes
+        if: inputs.target == 'production'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          DOI: ${{ steps.zenodo.outputs.doi }}
+        run: |
+          notes=$(gh release view "$TAG" --json body --jq .body)
+          gh release edit "$TAG" --notes "$(printf '%s\n\nDOI: https://doi.org/%s\n' "$notes" "$DOI")"

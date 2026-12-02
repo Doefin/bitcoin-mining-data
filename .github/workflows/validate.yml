@@ -1,0 +1,36 @@
+# Checks the published files on every push and pull request.
+# The first job is the repository's own check: schema, manifest hashes, the chain
+# rules and generated metadata (scripts/validate.py), standard library only.
+# The second runs the official validators for the two metadata standards, with
+# pinned versions, so a change that breaks either standard fails here first.
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/validate.py
+
+  standards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "frictionless==5.21.0" "mlcroissant==1.1.1"
+      - name: Frictionless Data Package 2.0
+        run: frictionless validate datapackage.json
+      - name: MLCommons Croissant 1.1
+        run: mlcroissant validate --jsonld croissant.json

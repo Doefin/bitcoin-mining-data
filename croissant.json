@@ -1,0 +1,423 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dct": "http://purl.org/dc/terms/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "fileProperty": "cr:fileProperty",
+    "samplingRate": "cr:samplingRate",
+    "equivalentProperty": "cr:equivalentProperty"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "bitcoin-mining-data",
+  "description": "Bitcoin difficulty adjustments and daily network hashrate estimates from the genesis block to the latest block, computed from block headers downloaded from the Bitcoin peer-to-peer network and verified against the consensus rules. Published by Doefin Research.",
+  "url": "https://doefin.com/data",
+  "sameAs": [
+    "https://github.com/Doefin/bitcoin-mining-data"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": {
+    "@type": "Organization",
+    "name": "Doefin Research",
+    "url": "https://doefin.com/data"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Doefin Ltd",
+    "url": "https://doefin.com"
+  },
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "version": "1.0.0",
+  "keywords": [
+    "bitcoin",
+    "mining difficulty",
+    "difficulty adjustment",
+    "hashrate",
+    "block time",
+    "open data"
+  ],
+  "isLiveDataset": true,
+  "citeAs": "Doefin Research (2026). Bitcoin mining difficulty and network data [Data set]. https://github.com/Doefin/bitcoin-mining-data",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "difficulty-adjustments.csv",
+      "name": "difficulty-adjustments.csv",
+      "contentUrl": "https://raw.githubusercontent.com/Doefin/bitcoin-mining-data/main/data/difficulty-adjustments.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "43a8cb67065ebb7666c7f42fe3f1b27702c42be9a2d326b648f3b89e3067278d"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "hashrate-daily.csv",
+      "name": "hashrate-daily.csv",
+      "contentUrl": "https://raw.githubusercontent.com/Doefin/bitcoin-mining-data/main/data/hashrate-daily.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "29dde40c16c84fce9ac83ff60e6dce75fdf0b5001a21b11eecf74c54e23c1b45"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "difficulty-adjustments",
+      "name": "difficulty-adjustments",
+      "description": "One row per difficulty period of 2,016 blocks, from epoch 0 (January 2009). The last row is the period in progress and has complete = false.",
+      "key": {
+        "@id": "difficulty-adjustments/epoch"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/epoch",
+          "name": "epoch",
+          "description": "Difficulty period number. Epoch n starts at block height 2,016 × n.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "epoch"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/start_height",
+          "name": "start_height",
+          "description": "Height of the first block in the period.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "start_height"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/start_time",
+          "name": "start_time",
+          "description": "Timestamp of the first block, UTC, as written by its miner.",
+          "dataType": "sc:DateTime",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "start_time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/start_hash",
+          "name": "start_hash",
+          "description": "Hash of the first block.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "start_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/bits",
+          "name": "bits",
+          "description": "The compact target (nBits) every block in the period must meet, in hex.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "bits"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/difficulty",
+          "name": "difficulty",
+          "description": "Difficulty for the period: the difficulty-1 target divided by the period's target.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "difficulty"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/change_pct",
+          "name": "change_pct",
+          "description": "Change in difficulty from the previous period, in percent. Empty for epoch 0.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "change_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/end_height",
+          "name": "end_height",
+          "description": "Height of the last block in the period, or of the latest block if the period is in progress.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "end_height"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/end_time",
+          "name": "end_time",
+          "description": "Timestamp of that block, UTC.",
+          "dataType": "sc:DateTime",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "end_time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/complete",
+          "name": "complete",
+          "description": "true once all 2,016 blocks of the period exist.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "complete"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/blocks",
+          "name": "blocks",
+          "description": "Blocks in the period so far: 2,016 when complete.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "blocks"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/duration_seconds",
+          "name": "duration_seconds",
+          "description": "Seconds from the last block of the previous period to end_time. For epoch 0, from the genesis block.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "duration_seconds"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/mean_block_interval_seconds",
+          "name": "mean_block_interval_seconds",
+          "description": "duration_seconds divided by the number of block intervals it spans.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "mean_block_interval_seconds"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "difficulty-adjustments/hashrate_hs",
+          "name": "hashrate_hs",
+          "description": "Estimated network hashrate over the period, in hashes per second, by Bitcoin Core's getnetworkhashps method. Empty for epoch 0.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "difficulty-adjustments.csv"
+            },
+            "extract": {
+              "column": "hashrate_hs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "hashrate-daily",
+      "name": "hashrate-daily",
+      "description": "One row per UTC day that has at least one block, read at the highest block whose timestamp falls on that day.",
+      "key": {
+        "@id": "hashrate-daily/date"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "hashrate-daily/date",
+          "name": "date",
+          "description": "UTC day, by block timestamp.",
+          "dataType": "sc:Date",
+          "source": {
+            "fileObject": {
+              "@id": "hashrate-daily.csv"
+            },
+            "extract": {
+              "column": "date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hashrate-daily/height",
+          "name": "height",
+          "description": "Highest block height whose timestamp falls on that day.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "hashrate-daily.csv"
+            },
+            "extract": {
+              "column": "height"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hashrate-daily/blocks",
+          "name": "blocks",
+          "description": "Number of blocks whose timestamp falls on that day.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "hashrate-daily.csv"
+            },
+            "extract": {
+              "column": "blocks"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hashrate-daily/difficulty",
+          "name": "difficulty",
+          "description": "Difficulty at that block.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hashrate-daily.csv"
+            },
+            "extract": {
+              "column": "difficulty"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hashrate-daily/hashrate_144_hs",
+          "name": "hashrate_144_hs",
+          "description": "Estimated network hashrate over the 144 blocks to that block (about one day), in hashes per second. Empty before block 144.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hashrate-daily.csv"
+            },
+            "extract": {
+              "column": "hashrate_144_hs"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hashrate-daily/hashrate_2016_hs",
+          "name": "hashrate_2016_hs",
+          "description": "Estimated network hashrate over the 2,016 blocks to that block (about two weeks), in hashes per second. Empty before block 2,016.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hashrate-daily.csv"
+            },
+            "extract": {
+              "column": "hashrate_2016_hs"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

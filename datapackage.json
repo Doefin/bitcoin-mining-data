@@ -1,0 +1,199 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "bitcoin-mining-data",
+  "title": "Bitcoin mining difficulty and network data",
+  "subtitle": "Every difficulty adjustment and daily hashrate, built from the Bitcoin network",
+  "description": "Bitcoin difficulty adjustments and daily network hashrate estimates from the genesis block to the latest block, computed from block headers downloaded from the Bitcoin peer-to-peer network and verified against the consensus rules. Published by Doefin Research.",
+  "version": "1.0.0",
+  "created": "2026-12-02T15:28:37Z",
+  "homepage": "https://doefin.com/data",
+  "repository": "https://github.com/Doefin/bitcoin-mining-data",
+  "keywords": [
+    "bitcoin",
+    "mining difficulty",
+    "difficulty adjustment",
+    "hashrate",
+    "block time",
+    "open data"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Doefin Research",
+      "roles": [
+        "creator"
+      ],
+      "path": "https://doefin.com/data"
+    },
+    {
+      "title": "Doefin Ltd",
+      "roles": [
+        "publisher"
+      ],
+      "path": "https://doefin.com"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bitcoin block headers, from the Bitcoin peer-to-peer network",
+      "path": "https://developer.bitcoin.org/reference/block_chain.html#block-headers"
+    }
+  ],
+  "temporalCoverageStart": "2009-01-03",
+  "updateFrequency": "daily",
+  "conceptDoi": null,
+  "resources": [
+    {
+      "name": "difficulty-adjustments",
+      "type": "table",
+      "$schema": "https://datapackage.org/profiles/2.0/dataresource.json",
+      "title": "Bitcoin difficulty adjustments",
+      "description": "One row per difficulty period of 2,016 blocks, from epoch 0 (January 2009). The last row is the period in progress and has complete = false.",
+      "homepage": "https://doefin.com/data/difficulty",
+      "path": "data/difficulty-adjustments.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "primaryKey": [
+          "epoch"
+        ],
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "epoch",
+            "type": "integer",
+            "description": "Difficulty period number. Epoch n starts at block height 2,016 × n."
+          },
+          {
+            "name": "start_height",
+            "type": "integer",
+            "description": "Height of the first block in the period."
+          },
+          {
+            "name": "start_time",
+            "type": "datetime",
+            "description": "Timestamp of the first block, UTC, as written by its miner."
+          },
+          {
+            "name": "start_hash",
+            "type": "string",
+            "description": "Hash of the first block."
+          },
+          {
+            "name": "bits",
+            "type": "string",
+            "description": "The compact target (nBits) every block in the period must meet, in hex."
+          },
+          {
+            "name": "difficulty",
+            "type": "number",
+            "description": "Difficulty for the period: the difficulty-1 target divided by the period's target."
+          },
+          {
+            "name": "change_pct",
+            "type": "number",
+            "description": "Change in difficulty from the previous period, in percent. Empty for epoch 0."
+          },
+          {
+            "name": "end_height",
+            "type": "integer",
+            "description": "Height of the last block in the period, or of the latest block if the period is in progress."
+          },
+          {
+            "name": "end_time",
+            "type": "datetime",
+            "description": "Timestamp of that block, UTC."
+          },
+          {
+            "name": "complete",
+            "type": "boolean",
+            "description": "true once all 2,016 blocks of the period exist."
+          },
+          {
+            "name": "blocks",
+            "type": "integer",
+            "description": "Blocks in the period so far: 2,016 when complete."
+          },
+          {
+            "name": "duration_seconds",
+            "type": "integer",
+            "description": "Seconds from the last block of the previous period to end_time. For epoch 0, from the genesis block."
+          },
+          {
+            "name": "mean_block_interval_seconds",
+            "type": "number",
+            "description": "duration_seconds divided by the number of block intervals it spans."
+          },
+          {
+            "name": "hashrate_hs",
+            "type": "number",
+            "description": "Estimated network hashrate over the period, in hashes per second, by Bitcoin Core's getnetworkhashps method. Empty for epoch 0."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hashrate-daily",
+      "type": "table",
+      "$schema": "https://datapackage.org/profiles/2.0/dataresource.json",
+      "title": "Bitcoin network hashrate, daily",
+      "description": "One row per UTC day that has at least one block, read at the highest block whose timestamp falls on that day.",
+      "homepage": "https://doefin.com/data/hashrate",
+      "path": "data/hashrate-daily.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "primaryKey": [
+          "date"
+        ],
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "UTC day, by block timestamp."
+          },
+          {
+            "name": "height",
+            "type": "integer",
+            "description": "Highest block height whose timestamp falls on that day."
+          },
+          {
+            "name": "blocks",
+            "type": "integer",
+            "description": "Number of blocks whose timestamp falls on that day."
+          },
+          {
+            "name": "difficulty",
+            "type": "number",
+            "description": "Difficulty at that block."
+          },
+          {
+            "name": "hashrate_144_hs",
+            "type": "number",
+            "description": "Estimated network hashrate over the 144 blocks to that block (about one day), in hashes per second. Empty before block 144."
+          },
+          {
+            "name": "hashrate_2016_hs",
+            "type": "number",
+            "description": "Estimated network hashrate over the 2,016 blocks to that block (about two weeks), in hashes per second. Empty before block 2,016."
+          }
+        ]
+      }
+    }
+  ]
+}

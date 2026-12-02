@@ -1,0 +1,77 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Bitcoin network hashrate, daily",
+  "description": "One row per UTC day that has at least one block, read at the highest block whose timestamp falls on that day. Bitcoin difficulty adjustments and daily network hashrate estimates from the genesis block to the latest block, computed from block headers downloaded from the Bitcoin peer-to-peer network and verified against the consensus rules. Published by Doefin Research.",
+  "url": "https://doefin.com/data/hashrate",
+  "sameAs": [
+    "https://github.com/Doefin/bitcoin-mining-data/blob/main/data/hashrate-daily.csv"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Doefin Research",
+    "url": "https://doefin.com/data"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Doefin Ltd",
+    "url": "https://doefin.com"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "keywords": [
+    "bitcoin",
+    "mining difficulty",
+    "difficulty adjustment",
+    "hashrate",
+    "block time",
+    "open data"
+  ],
+  "temporalCoverage": "2009-01-03/..",
+  "dateModified": "2026-12-02",
+  "measurementTechnique": "Block headers downloaded from the Bitcoin peer-to-peer network and verified against the consensus rules from the genesis block. Hashrate by Bitcoin Core's getnetworkhashps method: the work over a window of blocks divided by the time it spans.",
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "date",
+      "description": "UTC day, by block timestamp."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "height",
+      "description": "Highest block height whose timestamp falls on that day."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "blocks",
+      "description": "Number of blocks whose timestamp falls on that day."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "difficulty",
+      "description": "Difficulty at that block."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "hashrate_144_hs",
+      "description": "Estimated network hashrate over the 144 blocks to that block (about one day), in hashes per second. Empty before block 144."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "hashrate_2016_hs",
+      "description": "Estimated network hashrate over the 2,016 blocks to that block (about two weeks), in hashes per second. Empty before block 2,016."
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://raw.githubusercontent.com/Doefin/bitcoin-mining-data/main/data/hashrate-daily.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://raw.githubusercontent.com/Doefin/bitcoin-mining-data/main/data/hashrate-daily.json"
+    }
+  ]
+}

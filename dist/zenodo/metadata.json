@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "dataset"
+    },
+    "title": "Bitcoin mining difficulty and network data",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "organizational",
+          "name": "Doefin Research"
+        }
+      }
+    ],
+    "publisher": "Doefin Ltd",
+    "description": "<p>Bitcoin difficulty adjustments and daily network hashrate estimates from the genesis block to the latest block, computed from block headers downloaded from the Bitcoin peer-to-peer network and verified against the consensus rules. Published by Doefin Research.</p><p>Canonical copy, scripts and documentation: https://github.com/Doefin/bitcoin-mining-data. Every field is defined in datapackage.json. Methods and known limits are in DATASHEET.md.</p>",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "bitcoin"
+      },
+      {
+        "subject": "mining difficulty"
+      },
+      {
+        "subject": "difficulty adjustment"
+      },
+      {
+        "subject": "hashrate"
+      },
+      {
+        "subject": "block time"
+      },
+      {
+        "subject": "open data"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/Doefin/bitcoin-mining-data",
+        "scheme": "url",
+        "relation_type": {
+          "id": "issupplementto"
+        }
+      }
+    ]
+  },
+  "files": {
+    "enabled": true
+  },
+  "access": {
+    "record": "public",
+    "files": "public"
+  }
+}
