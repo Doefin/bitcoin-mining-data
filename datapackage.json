@@ -47,7 +47,7 @@
   ],
   "temporalCoverageStart": "2009-01-03",
   "updateFrequency": "daily",
-  "conceptDoi": null,
+  "conceptDoi": "10.5281/zenodo.24763653",
   "resources": [
     {
       "name": "difficulty-adjustments",

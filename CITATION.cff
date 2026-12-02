@@ -14,6 +14,11 @@ authors:
 repository-code: "https://github.com/Doefin/bitcoin-mining-data"
 url: "https://doefin.com/data"
 license: CC-BY-4.0
+doi: "10.5281/zenodo.24763653"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24763653"
+    description: "Concept DOI: always resolves to the latest release."
 keywords:
   - "bitcoin"
   - "mining difficulty"

@@ -42,7 +42,7 @@ const response = await fetch("https://raw.githubusercontent.com/Doefin/bitcoin-m
 const { rows } = await response.json();
 ```
 
-Each difficulty adjustment is tagged as a [release](https://github.com/Doefin/bitcoin-mining-data/releases), so you can cite the exact version you used.
+Each difficulty adjustment is tagged as a [release](https://github.com/Doefin/bitcoin-mining-data/releases) and archived on [Zenodo](https://doi.org/10.5281/zenodo.24763653) with its own DOI, so you can cite the exact version you used.
 
 ## Examples
 
@@ -80,9 +80,9 @@ The first release, built at block 978,487, was compared with two sources it does
 
 ## Cite
 
-> Doefin Research (2026). *Bitcoin mining difficulty and network data* [Data set]. https://github.com/Doefin/bitcoin-mining-data
+> Doefin Research (2026). *Bitcoin mining difficulty and network data* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24763653
 
-The "Cite this repository" button on GitHub gives the same citation as BibTeX and APA, from [`CITATION.cff`](CITATION.cff).
+This DOI always points to the latest release. Each release has its own DOI too, listed in its release notes and on Zenodo; cite that one to refer to exactly the data you used. The "Cite this repository" button on GitHub gives the citation as BibTeX and APA, from [`CITATION.cff`](CITATION.cff).
 
 ## Licence
 

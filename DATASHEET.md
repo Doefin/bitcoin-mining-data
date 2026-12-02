@@ -87,7 +87,7 @@ The data suit research on difficulty adjustments, block times, hashrate growth a
 - **Where:** this repository is the canonical copy. Each dataset is described at [doefin.com/data](https://doefin.com/data).
 - **Licence:** [CC BY 4.0](LICENSE).
 - **Formats:** CSV and JSON. Each JSON file also records the block it was built at, the licence and the source. [`croissant.json`](croissant.json) describes the tables in MLCommons Croissant.
-- **Versions:** each difficulty adjustment is tagged as a [release](https://github.com/Doefin/bitcoin-mining-data/releases) named `epoch-<n>`. Cite a release to refer to exactly the data you used. The `version` in `datapackage.json` numbers the layout of the files, not the data.
+- **Versions:** each difficulty adjustment is tagged as a [release](https://github.com/Doefin/bitcoin-mining-data/releases) named `epoch-<n>`. Each release is archived on [Zenodo](https://doi.org/10.5281/zenodo.24763653) with its own DOI. Cite a release's DOI to refer to exactly the data you used. The `version` in `datapackage.json` numbers the layout of the files, not the data.
 - **Citation:** see [`CITATION.cff`](CITATION.cff), or the "Cite this repository" button on GitHub.
 
 ## Maintenance

@@ -52,7 +52,8 @@
   "description": "Bitcoin difficulty adjustments and daily network hashrate estimates from the genesis block to the latest block, computed from block headers downloaded from the Bitcoin peer-to-peer network and verified against the consensus rules. Published by Doefin Research.",
   "url": "https://doefin.com/data",
   "sameAs": [
-    "https://github.com/Doefin/bitcoin-mining-data"
+    "https://github.com/Doefin/bitcoin-mining-data",
+    "https://doi.org/10.5281/zenodo.24763653"
   ],
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "creator": {
@@ -77,7 +78,7 @@
     "open data"
   ],
   "isLiveDataset": true,
-  "citeAs": "Doefin Research (2026). Bitcoin mining difficulty and network data [Data set]. https://github.com/Doefin/bitcoin-mining-data",
+  "citeAs": "Doefin Research (2026). Bitcoin mining difficulty and network data [Data set]. https://doi.org/10.5281/zenodo.24763653",
   "distribution": [
     {
       "@type": "cr:FileObject",

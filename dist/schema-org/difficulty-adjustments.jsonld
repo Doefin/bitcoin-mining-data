@@ -113,5 +113,6 @@
       "encodingFormat": "application/json",
       "contentUrl": "https://raw.githubusercontent.com/Doefin/bitcoin-mining-data/main/data/difficulty-adjustments.json"
     }
-  ]
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.24763653"
 }
