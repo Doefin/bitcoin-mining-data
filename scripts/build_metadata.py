@@ -7,7 +7,10 @@ Writes:
     CITATION.cff                        GitHub's "Cite this repository" and Zenodo
     croissant.json                      MLCommons Croissant 1.1
     dist/zenodo/metadata.json           the record sent to Zenodo's API on each release
-    dist/schema-org/<dataset>.jsonld    schema.org Dataset markup for doefin.com/data
+    dist/schema-org/<package>.jsonld    schema.org Dataset for the whole package, for doefin.com/data:
+                                        the DOI and the Wikidata item belong here
+    dist/schema-org/<dataset>.jsonld    schema.org Dataset for each table, for its page on doefin.com,
+                                        naming the package it is part of
 
 Change titles, descriptions, keywords or fields in datapackage.json, never in these
 files: validate.py fails when they differ from what this script would write.
@@ -235,16 +238,18 @@ def croissant(package: dict, manifest: dict) -> dict:
     }
 
 
-def schema_org(package: dict, resource: dict, manifest: dict) -> dict:
-    creator, publisher = role(package, "creator"), role(package, "publisher")
+def downloads(resource: dict) -> list[dict]:
     json_path = resource["path"].removesuffix(".csv") + ".json"
-    dataset = {
-        "@context": "https://schema.org",
-        "@type": "Dataset",
-        "name": resource["title"],
-        "description": resource["description"],
-        "url": resource["homepage"],
-        "sameAs": same_as(package),
+    return [
+        {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": RAW + resource["path"]},
+        {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": RAW + json_path},
+    ]
+
+
+def common(package: dict, manifest: dict) -> dict:
+    """What the package and each table say alike: who made it, its licence and its dates."""
+    creator, publisher = role(package, "creator"), role(package, "publisher")
+    return {
         "version": release_tag(manifest),
         "creator": {"@type": "Organization", "name": creator["title"], "url": creator["path"]},
         "publisher": {"@type": "Organization", "name": publisher["title"], "url": publisher["path"]},
@@ -254,18 +259,51 @@ def schema_org(package: dict, resource: dict, manifest: dict) -> dict:
         "temporalCoverage": f"{package['temporalCoverageStart']}/..",
         "dateModified": manifest["as_of_block"]["time"][:10],
         "measurementTechnique": METHOD,
-        "variableMeasured": [
-            {"@type": "PropertyValue", "name": field["name"], "description": field["description"]}
-            for field in resource["schema"]["fields"]
-        ],
-        "distribution": [
-            {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": RAW + resource["path"]},
-            {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": RAW + json_path},
+    }
+
+
+def schema_org_package(package: dict, manifest: dict) -> dict:
+    """The whole package. The DOI, the repository and the Wikidata item identify the
+    package, so they are here and not on the tables."""
+    dataset = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": package["title"],
+        "description": package["description"],
+        "url": package["homepage"],
+        "sameAs": same_as(package),
+        **common(package, manifest),
+        "distribution": [item for resource in package["resources"] for item in downloads(resource)],
+        "hasPart": [
+            {"@type": "Dataset", "name": resource["title"], "url": resource["homepage"]}
+            for resource in package["resources"]
         ],
     }
     if doi_url(package):
         dataset["identifier"] = doi_url(package)
     return dataset
+
+
+def schema_org(package: dict, resource: dict, manifest: dict) -> dict:
+    """One table. It names the package it is part of instead of claiming the package's
+    identifiers, so search engines keep the two tables apart."""
+    part_of = {"@type": "Dataset", "name": package["title"], "url": package["homepage"]}
+    if doi_url(package):
+        part_of["identifier"] = doi_url(package)
+    return {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": resource["title"],
+        "description": resource["description"],
+        "url": resource["homepage"],
+        "isPartOf": part_of,
+        **common(package, manifest),
+        "variableMeasured": [
+            {"@type": "PropertyValue", "name": field["name"], "description": field["description"]}
+            for field in resource["schema"]["fields"]
+        ],
+        "distribution": downloads(resource),
+    }
 
 
 def dump(value: dict) -> str:
@@ -279,6 +317,7 @@ def outputs() -> dict[Path, str]:
         ROOT / "croissant.json": dump(croissant(package, manifest)),
         ROOT / "dist" / "zenodo" / "metadata.json": dump(zenodo(package)),
     }
+    files[ROOT / "dist" / "schema-org" / f"{package['name']}.jsonld"] = dump(schema_org_package(package, manifest))
     for resource in package["resources"]:
         files[ROOT / "dist" / "schema-org" / f"{resource['name']}.jsonld"] = dump(schema_org(package, resource, manifest))
     return files

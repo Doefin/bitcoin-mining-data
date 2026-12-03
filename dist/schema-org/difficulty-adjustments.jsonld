@@ -4,11 +4,12 @@
   "name": "Bitcoin difficulty adjustments",
   "description": "Every Bitcoin difficulty adjustment since January 2009, computed by Doefin Research from block headers verified against the consensus rules. One row per difficulty period of 2,016 blocks, from epoch 0. The last row is the period in progress and has complete = false.",
   "url": "https://doefin.com/data/difficulty",
-  "sameAs": [
-    "https://github.com/Doefin/bitcoin-mining-data",
-    "https://doi.org/10.5281/zenodo.24763653",
-    "https://www.wikidata.org/wiki/Q142365621"
-  ],
+  "isPartOf": {
+    "@type": "Dataset",
+    "name": "Bitcoin mining difficulty and network data",
+    "url": "https://doefin.com/data",
+    "identifier": "https://doi.org/10.5281/zenodo.24763653"
+  },
   "version": "epoch-485",
   "creator": {
     "@type": "Organization",
@@ -116,6 +117,5 @@
       "encodingFormat": "application/json",
       "contentUrl": "https://raw.githubusercontent.com/Doefin/bitcoin-mining-data/main/data/difficulty-adjustments.json"
     }
-  ],
-  "identifier": "https://doi.org/10.5281/zenodo.24763653"
+  ]
 }

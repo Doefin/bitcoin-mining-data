@@ -132,6 +132,26 @@ def check_daily(rows: list[dict], tip: int) -> None:
         problem(f"hashrate-daily: {total:,} blocks counted; the chain has {tip + 1:,}")
 
 
+def check_schema_org(package: dict) -> None:
+    """The package carries the identifiers; each table names the package it is part of."""
+    folder = ROOT / "dist" / "schema-org"
+    whole = folder / f"{package['name']}.jsonld"
+    if not whole.exists():
+        problem(f"{whole.relative_to(ROOT)} is missing; run scripts/build_metadata.py")
+        return
+    parts = json.loads(whole.read_text()).get("hasPart", [])
+    expected = [{"@type": "Dataset", "name": r["title"], "url": r["homepage"]} for r in package["resources"]]
+    if parts != expected:
+        problem(f"{whole.relative_to(ROOT)}: hasPart must list every table, in order")
+    for resource in package["resources"]:
+        table = json.loads((folder / f"{resource['name']}.jsonld").read_text())
+        for key in ("identifier", "sameAs"):
+            if key in table:
+                problem(f"dist/schema-org/{resource['name']}.jsonld: {key} belongs to the package, not to a table")
+        if table.get("isPartOf", {}).get("name") != package["title"]:
+            problem(f"dist/schema-org/{resource['name']}.jsonld: isPartOf must name the package")
+
+
 def main() -> None:
     package = json.loads((ROOT / "datapackage.json").read_text())
     manifest = json.loads((DATA / "manifest.json").read_text())
@@ -147,6 +167,7 @@ def main() -> None:
     # Every platform's metadata is generated from datapackage.json and must not drift.
     for path in build_metadata.stale():
         problem(f"{path.relative_to(ROOT)} differs from datapackage.json; run scripts/build_metadata.py")
+    check_schema_org(package)
     if set(resources) != set(manifest["datasets"]):
         problem("datapackage.json and manifest.json list different datasets")
     check_adjustments(read(resources["difficulty-adjustments"]), tip)
