@@ -94,6 +94,23 @@ def doi_url(package: dict) -> str | None:
     return f"https://doi.org/{package['conceptDoi']}" if package.get("conceptDoi") else None
 
 
+def same_as(package: dict) -> list[str]:
+    """Pages that identify the whole dataset: the repository, the Zenodo concept
+    record and, once it exists, the Wikidata item."""
+    urls = [package["repository"]]
+    if doi_url(package):
+        urls.append(doi_url(package))
+    if package.get("wikidata"):
+        urls.append(f"https://www.wikidata.org/wiki/{package['wikidata']}")
+    return urls
+
+
+def release_tag(manifest: dict) -> str:
+    """The latest release: release.py tags each period, epoch-<n>, on the first daily
+    run that includes it, so it is the period of the latest block."""
+    return f"epoch-{manifest['as_of_block']['height'] // 2016}"
+
+
 def citation_line(package: dict) -> str:
     creator = role(package, "creator")["title"]
     year = package["created"][:4]
@@ -203,7 +220,7 @@ def croissant(package: dict, manifest: dict) -> dict:
         "name": package["name"],
         "description": package["description"],
         "url": package["homepage"],
-        "sameAs": [package["repository"]] + ([doi_url(package)] if doi_url(package) else []),
+        "sameAs": same_as(package),
         "license": licence_url(package),
         "creator": {"@type": "Organization", "name": creator["title"], "url": creator["path"]},
         "publisher": {"@type": "Organization", "name": publisher["title"], "url": publisher["path"]},
@@ -225,9 +242,10 @@ def schema_org(package: dict, resource: dict, manifest: dict) -> dict:
         "@context": "https://schema.org",
         "@type": "Dataset",
         "name": resource["title"],
-        "description": f"{resource['description']} {package['description']}",
+        "description": resource["description"],
         "url": resource["homepage"],
-        "sameAs": [f"{package['repository']}/blob/main/{resource['path']}"],
+        "sameAs": same_as(package),
+        "version": release_tag(manifest),
         "creator": {"@type": "Organization", "name": creator["title"], "url": creator["path"]},
         "publisher": {"@type": "Organization", "name": publisher["title"], "url": publisher["path"]},
         "license": licence_url(package),

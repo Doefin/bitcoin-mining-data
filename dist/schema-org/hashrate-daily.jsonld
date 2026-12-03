@@ -2,11 +2,13 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Bitcoin network hashrate, daily",
-  "description": "One row per UTC day that has at least one block, read at the highest block whose timestamp falls on that day. Bitcoin difficulty adjustments and daily network hashrate estimates from the genesis block to the latest block, computed from block headers downloaded from the Bitcoin peer-to-peer network and verified against the consensus rules. Published by Doefin Research.",
+  "description": "Daily Bitcoin network hashrate estimates since January 2009, computed by Doefin Research from block headers verified against the consensus rules. One row per UTC day that has at least one block, read at the highest block whose timestamp falls on that day. Each row gives two estimates: over the last 144 blocks and over the last 2,016.",
   "url": "https://doefin.com/data/hashrate",
   "sameAs": [
-    "https://github.com/Doefin/bitcoin-mining-data/blob/main/data/hashrate-daily.csv"
+    "https://github.com/Doefin/bitcoin-mining-data",
+    "https://doi.org/10.5281/zenodo.24763653"
   ],
+  "version": "epoch-485",
   "creator": {
     "@type": "Organization",
     "name": "Doefin Research",

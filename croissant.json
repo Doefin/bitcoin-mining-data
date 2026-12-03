@@ -102,7 +102,7 @@
       "@type": "cr:RecordSet",
       "@id": "difficulty-adjustments",
       "name": "difficulty-adjustments",
-      "description": "One row per difficulty period of 2,016 blocks, from epoch 0 (January 2009). The last row is the period in progress and has complete = false.",
+      "description": "Every Bitcoin difficulty adjustment since January 2009, computed by Doefin Research from block headers verified against the consensus rules. One row per difficulty period of 2,016 blocks, from epoch 0. The last row is the period in progress and has complete = false.",
       "key": {
         "@id": "difficulty-adjustments/epoch"
       },
@@ -323,7 +323,7 @@
       "@type": "cr:RecordSet",
       "@id": "hashrate-daily",
       "name": "hashrate-daily",
-      "description": "One row per UTC day that has at least one block, read at the highest block whose timestamp falls on that day.",
+      "description": "Daily Bitcoin network hashrate estimates since January 2009, computed by Doefin Research from block headers verified against the consensus rules. One row per UTC day that has at least one block, read at the highest block whose timestamp falls on that day. Each row gives two estimates: over the last 144 blocks and over the last 2,016.",
       "key": {
         "@id": "hashrate-daily/date"
       },

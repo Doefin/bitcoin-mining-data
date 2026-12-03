@@ -2,11 +2,13 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Bitcoin difficulty adjustments",
-  "description": "One row per difficulty period of 2,016 blocks, from epoch 0 (January 2009). The last row is the period in progress and has complete = false. Bitcoin difficulty adjustments and daily network hashrate estimates from the genesis block to the latest block, computed from block headers downloaded from the Bitcoin peer-to-peer network and verified against the consensus rules. Published by Doefin Research.",
+  "description": "Every Bitcoin difficulty adjustment since January 2009, computed by Doefin Research from block headers verified against the consensus rules. One row per difficulty period of 2,016 blocks, from epoch 0. The last row is the period in progress and has complete = false.",
   "url": "https://doefin.com/data/difficulty",
   "sameAs": [
-    "https://github.com/Doefin/bitcoin-mining-data/blob/main/data/difficulty-adjustments.csv"
+    "https://github.com/Doefin/bitcoin-mining-data",
+    "https://doi.org/10.5281/zenodo.24763653"
   ],
+  "version": "epoch-485",
   "creator": {
     "@type": "Organization",
     "name": "Doefin Research",
