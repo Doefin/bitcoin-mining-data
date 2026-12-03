@@ -48,6 +48,7 @@
   "temporalCoverageStart": "2009-01-03",
   "updateFrequency": "daily",
   "conceptDoi": "10.5281/zenodo.24763653",
+  "wikidata": "Q142365621",
   "resources": [
     {
       "name": "difficulty-adjustments",

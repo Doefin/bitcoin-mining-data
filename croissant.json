@@ -53,7 +53,8 @@
   "url": "https://doefin.com/data",
   "sameAs": [
     "https://github.com/Doefin/bitcoin-mining-data",
-    "https://doi.org/10.5281/zenodo.24763653"
+    "https://doi.org/10.5281/zenodo.24763653",
+    "https://www.wikidata.org/wiki/Q142365621"
   ],
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "creator": {

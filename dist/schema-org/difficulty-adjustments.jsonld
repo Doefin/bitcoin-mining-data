@@ -6,7 +6,8 @@
   "url": "https://doefin.com/data/difficulty",
   "sameAs": [
     "https://github.com/Doefin/bitcoin-mining-data",
-    "https://doi.org/10.5281/zenodo.24763653"
+    "https://doi.org/10.5281/zenodo.24763653",
+    "https://www.wikidata.org/wiki/Q142365621"
   ],
   "version": "epoch-485",
   "creator": {
