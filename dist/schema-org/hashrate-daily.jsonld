@@ -32,7 +32,7 @@
     "open data"
   ],
   "temporalCoverage": "2009-01-03/..",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-04",
   "measurementTechnique": "Block headers downloaded from the Bitcoin peer-to-peer network and verified against the consensus rules from the genesis block. Hashrate by Bitcoin Core's getnetworkhashps method: the work over a window of blocks divided by the time it spans.",
   "variableMeasured": [
     {
