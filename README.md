@@ -3,13 +3,13 @@
 Free datasets for research on Bitcoin mining difficulty and network hashrate, from the genesis block to the latest block. Every value is computed from block headers downloaded from the Bitcoin peer-to-peer network and checked against the consensus rules. Published by [Doefin Research](https://doefin.com/data) under [CC BY 4.0](LICENSE).
 
 <!-- latest:start -->
-As of block 978,684 (4 December 2026, 01:14 UTC):
+As of block 978,852 (5 December 2026, 07:57 UTC):
 
 | | |
 |---|---|
 | Difficulty | 145.09T |
 | Latest adjustment | +7.61% at block 977,760 (27 November 2026) |
-| Estimated network hashrate, last 2,016 blocks | 1,003 EH/s |
+| Estimated network hashrate, last 2,016 blocks | 992 EH/s |
 | Difficulty periods recorded | 486, from January 2009 |
 <!-- latest:end -->
 
