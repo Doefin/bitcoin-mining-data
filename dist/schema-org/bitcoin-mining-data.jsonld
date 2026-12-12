@@ -9,7 +9,7 @@
     "https://doi.org/10.5281/zenodo.24763653",
     "https://www.wikidata.org/wiki/Q142365621"
   ],
-  "version": "epoch-485",
+  "version": "epoch-486",
   "creator": {
     "@type": "Organization",
     "name": "Doefin Research",
@@ -31,7 +31,7 @@
     "open data"
   ],
   "temporalCoverage": "2009-01-03/..",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-12",
   "measurementTechnique": "Block headers downloaded from the Bitcoin peer-to-peer network and verified against the consensus rules from the genesis block. Hashrate by Bitcoin Core's getnetworkhashps method: the work over a window of blocks divided by the time it spans.",
   "distribution": [
     {
