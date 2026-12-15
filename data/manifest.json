@@ -1,8 +1,8 @@
 {
   "as_of_block": {
-    "height": 980146,
-    "hash": "000000000000000000003a5c52ac83428b86a6b4c8b589358432821fd0a46a33",
-    "time": "2026-12-14T14:08:20Z"
+    "height": 980315,
+    "hash": "000000000000000000004cb5b2c3af0433e484e9a9803146aa9c8d7beab93941",
+    "time": "2026-12-15T19:30:11Z"
   },
   "datasets": {
     "difficulty-adjustments": {
@@ -10,24 +10,24 @@
       "files": {
         "difficulty-adjustments.csv": {
           "bytes": 96123,
-          "sha256": "6c219a2fdb097ec2a44d31171a53f4babdbb032f84206745bb4844c870564092"
+          "sha256": "a99fded98a9c959ed309c6b355b23169851fe28a647c9b2b0a8be77deb96b8f5"
         },
         "difficulty-adjustments.json": {
           "bytes": 193626,
-          "sha256": "88d0113cbe59e6d3ce14a30fac095d6d2b2f7752cdac4baa0558da7abda4e712"
+          "sha256": "874fc97005eebaa7d2b882824c8da0acad1363beb7fab8c75fe8fac714e88c92"
         }
       }
     },
     "hashrate-daily": {
-      "rows": 6550,
+      "rows": 6551,
       "files": {
         "hashrate-daily.csv": {
-          "bytes": 433546,
-          "sha256": "7ed13c59db3d0226de747701869d3195a1c387f94f7962cccb14e86eea0d2db4"
+          "bytes": 433614,
+          "sha256": "dabcf13320d9434dfc1c75bdc422cdce278d860a8eb52263e73fd1a44095f6d3"
         },
         "hashrate-daily.json": {
-          "bytes": 957827,
-          "sha256": "95eb8c8d2d7126e4ee772d82961b0d83cdc43b2405dca36ceb221792a1356298"
+          "bytes": 957975,
+          "sha256": "0bfc7f2b0d17bac673fad72fa9e711a8eb598a05d4d4bccaf2a38b82dcbe727f"
         }
       }
     }
