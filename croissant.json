@@ -68,7 +68,7 @@
     "url": "https://doefin.com"
   },
   "datePublished": "2026-12-02",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-21",
   "version": "1.0.0",
   "keywords": [
     "bitcoin",
@@ -87,7 +87,7 @@
       "name": "difficulty-adjustments.csv",
       "contentUrl": "https://raw.githubusercontent.com/Doefin/bitcoin-mining-data/main/data/difficulty-adjustments.csv",
       "encodingFormat": "text/csv",
-      "sha256": "6e41028b81fab36715387e6bc4e150a6124fa9597985df8706242be272aa7e3c"
+      "sha256": "c18a6960f2eb84030195a20e23ce27801f7112d8e446198615c3ab5d8f1a3682"
     },
     {
       "@type": "cr:FileObject",
@@ -95,7 +95,7 @@
       "name": "hashrate-daily.csv",
       "contentUrl": "https://raw.githubusercontent.com/Doefin/bitcoin-mining-data/main/data/hashrate-daily.csv",
       "encodingFormat": "text/csv",
-      "sha256": "868c70256f13b6acd2d7b191c6b48bd3a9962e6c2872b3d9f063f6f721f22176"
+      "sha256": "383e1869612a786177da53f56730fa6657bcfabb3c68f8b8692c348b8bc749fd"
     }
   ],
   "recordSet": [
