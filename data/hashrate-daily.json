@@ -1,4 +1,4 @@
-{"as_of_block":{"height":981279,"hash":"0000000000000000000072daa518415c065ec87284623cf955cda17eb31c233f","time":"2026-12-23T05:24:13Z"},"license":"CC-BY-4.0","source":"Bitcoin block headers from the peer-to-peer network, verified from genesis","rows":[
+{"as_of_block":{"height":981401,"hash":"0000000000000000000210ff1784d27f540cfe7bbd5181ba6b0893e9f2d2ee4e","time":"2026-12-24T06:23:20Z"},"license":"CC-BY-4.0","source":"Bitcoin block headers from the peer-to-peer network, verified from genesis","rows":[
 {"date":"2009-01-03","height":0,"blocks":1,"difficulty":1.0,"hashrate_144_hs":null,"hashrate_2016_hs":null},
 {"date":"2009-01-09","height":14,"blocks":14,"difficulty":1.0,"hashrate_144_hs":null,"hashrate_2016_hs":null},
 {"date":"2009-01-10","height":75,"blocks":61,"difficulty":1.0,"hashrate_144_hs":null,"hashrate_2016_hs":null},
@@ -6557,5 +6557,6 @@
 {"date":"2026-12-20","height":980994,"blocks":136,"difficulty":134676186573113.92,"hashrate_144_hs":9.050969e+20,"hashrate_2016_hs":9.430951e+20},
 {"date":"2026-12-21","height":981112,"blocks":118,"difficulty":134676186573113.92,"hashrate_144_hs":7.942555e+20,"hashrate_2016_hs":9.279396e+20},
 {"date":"2026-12-22","height":981245,"blocks":133,"difficulty":134676186573113.92,"hashrate_144_hs":8.322276e+20,"hashrate_2016_hs":9.26602e+20},
-{"date":"2026-12-23","height":981279,"blocks":34,"difficulty":134676186573113.92,"hashrate_144_hs":9.577349e+20,"hashrate_2016_hs":9.273102e+20}
+{"date":"2026-12-23","height":981362,"blocks":117,"difficulty":134676186573113.92,"hashrate_144_hs":8.275395e+20,"hashrate_2016_hs":9.116832e+20},
+{"date":"2026-12-24","height":981401,"blocks":39,"difficulty":134676186573113.92,"hashrate_144_hs":7.975867e+20,"hashrate_2016_hs":9.141165e+20}
 ]}
